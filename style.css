@@ -1,0 +1,553 @@
+/* ==========================================================================
+   CSS Custom Variables & Design Tokens
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-primary: #0b0f19;
+    --card-bg: rgba(22, 28, 45, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Accents */
+    --accent-purple: #a855f7;
+    --accent-purple-glow: rgba(168, 85, 247, 0.35);
+    --accent-cyan: #06b6d4;
+    --accent-cyan-glow: rgba(6, 182, 212, 0.35);
+    
+    /* Key Colors */
+    --key-num-bg: rgba(255, 255, 255, 0.03);
+    --key-num-hover: rgba(255, 255, 255, 0.07);
+    --key-op-bg: rgba(6, 182, 212, 0.08);
+    --key-op-text: #22d3ee;
+    --key-op-hover: rgba(6, 182, 212, 0.18);
+    --key-action-bg: rgba(168, 85, 247, 0.08);
+    --key-action-text: #c084fc;
+    --key-action-hover: rgba(168, 85, 247, 0.18);
+    --key-equals-bg: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+    --key-equals-shadow: rgba(168, 85, 247, 0.4);
+    
+    /* Transitions & Shadows */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --glass-blur: 16px;
+    --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 25px rgba(168, 85, 247, 0.15);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   Background Glowing Orbs
+   ========================================================================== */
+.background-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    animation: floating-orb 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-purple);
+    top: -100px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-cyan);
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: #ec4899;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.15;
+    animation-duration: 25s;
+}
+
+@keyframes floating-orb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(80px, 50px) scale(1.15);
+    }
+}
+
+/* ==========================================================================
+   Calculator Main Container
+   ========================================================================== */
+.calculator-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 400px;
+    height: 680px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-radius: 32px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-premium), var(--shadow-glow);
+    overflow: hidden;
+    transition: transform var(--transition-normal);
+}
+
+/* ==========================================================================
+   Header Styles
+   ========================================================================== */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+}
+
+.logo span {
+    color: var(--accent-cyan);
+    font-weight: 700;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.icon-btn:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Display Screen Styles
+   ========================================================================== */
+.calculator-screen {
+    flex: 1;
+    min-height: 140px;
+    max-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.screen-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.expression-display {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    min-height: 1.6rem;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    margin-bottom: 8px;
+    opacity: 0.85;
+    transition: all var(--transition-fast);
+}
+
+.input-display {
+    font-size: 2.75rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    min-height: 3.5rem;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    transition: font-size var(--transition-fast);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Responsive font sizes for large input strings */
+.input-display.long-input {
+    font-size: 2.2rem;
+}
+.input-display.very-long-input {
+    font-size: 1.7rem;
+}
+
+.preview-display {
+    font-size: 1rem;
+    color: var(--accent-cyan);
+    min-height: 1.4rem;
+    margin-top: 4px;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all var(--transition-fast);
+    text-align: right;
+    width: 100%;
+}
+
+.preview-display.visible {
+    opacity: 0.7;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Keypad Styles
+   ========================================================================== */
+.calculator-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.key {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 1.25rem;
+    font-weight: 500;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    outline: none;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Key Colors */
+.number-key {
+    background: var(--key-num-bg);
+    color: var(--text-primary);
+}
+
+.number-key:hover {
+    background: var(--key-num-hover);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.operator-key {
+    background: var(--key-op-bg);
+    color: var(--key-op-text);
+}
+
+.operator-key:hover {
+    background: var(--key-op-hover);
+    border-color: rgba(6, 182, 212, 0.2);
+}
+
+.action-key {
+    background: var(--key-action-bg);
+    color: var(--key-action-text);
+}
+
+.action-key:hover {
+    background: var(--key-action-hover);
+    border-color: rgba(168, 85, 247, 0.2);
+}
+
+.equals-key {
+    background: var(--key-equals-bg);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--key-equals-shadow);
+}
+
+.equals-key:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5), 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+.equals-key:active {
+    transform: translateY(0);
+}
+
+/* Micro-interaction: Active key press state */
+.key:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+/* Key Click Ripple Ripple Effect */
+.key .ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-animation 0.4s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(3.5);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   Slide-out History Drawer Styles
+   ========================================================================== */
+.history-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform var(--transition-normal);
+}
+
+.history-drawer.open {
+    transform: translateX(0);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.history-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.history-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 24px;
+}
+
+/* Custom Scrollbar for history body */
+.history-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.history-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.history-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* History List Items */
+.history-item {
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    transition: all var(--transition-fast);
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(6, 182, 212, 0.15);
+    transform: translateX(-4px);
+}
+
+.history-item .hist-expr {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    word-break: break-all;
+}
+
+.history-item .hist-res {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--accent-cyan);
+    word-break: break-all;
+}
+
+/* Empty State */
+.history-empty {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    gap: 12px;
+}
+
+.history-empty p {
+    font-size: 0.95rem;
+}
+
+/* Footer & Buttons */
+.history-footer {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+}
+
+.danger-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.danger-btn:not(:disabled):hover {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+}
+
+.danger-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Toast Notification Styles
+   ========================================================================== */
+.toast {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0;
+    transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Responsive & Accessibility Styles
+   ========================================================================== */
+@media (max-width: 420px) {
+    body {
+        padding: 8px;
+    }
+    
+    .calculator-container {
+        height: 100vh;
+        max-height: 100%;
+        border-radius: 0;
+        border: none;
+    }
+    
+    .glow-orb {
+        display: none;
+    }
+}
+
+/* Keyboard Focus States for Accessibility */
+.key:focus-visible, .icon-btn:focus-visible, .danger-btn:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+}
