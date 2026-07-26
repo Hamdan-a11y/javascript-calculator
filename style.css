@@ -3,37 +3,36 @@
    ========================================================================== */
 :root {
     /* Color Palette */
-    --bg-primary: #0b0f19;
-    --card-bg: rgba(22, 28, 45, 0.45);
-    --card-border: rgba(255, 255, 255, 0.08);
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --bg-primary: #121214;      /* Clean off-black */
+    --card-bg: #202124;         /* Material dark gray */
+    --card-border: #3c4043;     /* Thin divider gray */
+    --text-primary: #f1f3f4;    /* Off-white */
+    --text-secondary: #9aa0a6;  /* Muted grey */
+    --text-muted: #70757a;      /* Muted text */
     
     /* Accents */
-    --accent-purple: #a855f7;
-    --accent-purple-glow: rgba(168, 85, 247, 0.35);
-    --accent-cyan: #06b6d4;
-    --accent-cyan-glow: rgba(6, 182, 212, 0.35);
+    --accent-cyan: #8ab4f8;      /* Clean Google blue */
     
     /* Key Colors */
-    --key-num-bg: rgba(255, 255, 255, 0.03);
-    --key-num-hover: rgba(255, 255, 255, 0.07);
-    --key-op-bg: rgba(6, 182, 212, 0.08);
-    --key-op-text: #22d3ee;
-    --key-op-hover: rgba(6, 182, 212, 0.18);
-    --key-action-bg: rgba(168, 85, 247, 0.08);
-    --key-action-text: #c084fc;
-    --key-action-hover: rgba(168, 85, 247, 0.18);
-    --key-equals-bg: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
-    --key-equals-shadow: rgba(168, 85, 247, 0.4);
+    --key-num-bg: #2d2f31;
+    --key-num-hover: #35373a;
+    --key-op-bg: #3c4043;
+    --key-op-text: #8ab4f8;
+    --key-op-hover: #484c50;
+    --key-action-bg: #3c4043;
+    --key-action-text: #f1f3f4;
+    --key-action-hover: #484c50;
+    --key-equals-bg: #8ab4f8;
+    --key-equals-text: #202124;
+    --key-equals-hover: #aecbfa;
+    --key-equals-shadow: rgba(138, 180, 248, 0.15);
     
     /* Transitions & Shadows */
-    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --glass-blur: 16px;
-    --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 25px rgba(168, 85, 247, 0.15);
+    --transition-fast: 0.1s ease;
+    --transition-normal: 0.2s ease;
+    --glass-blur: 0px;
+    --shadow-premium: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-glow: none;
 }
 
 /* ==========================================================================
@@ -63,14 +62,7 @@ body {
    Background Glowing Orbs
    ========================================================================== */
 .background-decorations {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    overflow: hidden;
-    z-index: 1;
-    pointer-events: none;
+    display: none;
 }
 
 .glow-orb {
@@ -126,18 +118,16 @@ body {
     z-index: 10;
     width: 100%;
     max-width: 400px;
-    height: 680px;
+    height: auto;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border-radius: 32px;
-    padding: 24px;
+    border-radius: 16px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-premium), var(--shadow-glow);
+    box-shadow: var(--shadow-premium);
     overflow: hidden;
-    transition: transform var(--transition-normal);
+    transition: transform var(--transition-normal), max-width var(--transition-normal), width var(--transition-normal);
 }
 
 /* ==========================================================================
@@ -191,15 +181,14 @@ body {
    Display Screen Styles
    ========================================================================== */
 .calculator-screen {
-    flex: 1;
-    min-height: 140px;
-    max-height: 180px;
+    min-height: 110px;
+    max-height: 130px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    margin-bottom: 24px;
-    padding: 12px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 16px;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--card-border);
 }
 
 .screen-wrapper {
@@ -262,20 +251,165 @@ body {
 }
 
 /* ==========================================================================
-   Keypad Styles
+   Keypads & Multi-Panel Layouts
    ========================================================================== */
-.calculator-keypad {
+.keypads-wrapper {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    position: relative;
+    width: 100%;
+}
+
+.keypad-panel {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
+    flex: 1;
+    transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.scientific-keys-panel {
+    display: none;
+    opacity: 0;
+}
+
+.sci-key {
+    background: var(--key-action-bg);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.02);
+    font-size: 1.1rem;
+}
+
+.sci-key:hover {
+    background: var(--key-action-hover);
+    border-color: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+}
+
+/* Mode active states */
+.calculator-container.scientific-mode {
+    max-width: 760px;
+}
+
+.calculator-container.scientific-mode .scientific-keys-panel {
+    display: grid;
+    opacity: 1;
+}
+
+/* Header Mode Active Indicator */
+.mode-btn.active {
+    background: rgba(6, 182, 212, 0.15) !important;
+    border-color: rgba(6, 182, 212, 0.3) !important;
+    color: #22d3ee !important;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+/* Screen Info Badge */
+.screen-info {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    margin-bottom: -15px; /* Offset spacing */
+    z-index: 5;
+}
+
+.angle-mode-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    padding: 2px 8px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all var(--transition-normal);
+}
+
+.calculator-container.scientific-mode .angle-mode-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Keypad Tabs for Mobile */
+.keypad-tabs {
+    display: none; /* Hidden on desktop */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    gap: 4px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tab-btn.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+@media (min-width: 650px) {
+    .calculator-container.scientific-mode .scientific-keys-panel {
+        display: grid;
+        opacity: 1;
+    }
+    .calculator-container.scientific-mode .standard-keys-panel {
+        display: grid;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 649px) {
+    .calculator-container.scientific-mode {
+        max-width: 400px;
+        height: auto;
+    }
+    
+    /* Show tabs in scientific mode on mobile */
+    .calculator-container.scientific-mode .keypad-tabs {
+        display: flex;
+    }
+    
+    /* Toggle panels based on selected tab class */
+    .calculator-container.scientific-mode.show-sci-tab .scientific-keys-panel {
+        display: grid;
+        opacity: 1;
+    }
+    .calculator-container.scientific-mode.show-sci-tab .standard-keys-panel {
+        display: none;
+        opacity: 0;
+    }
+    
+    .calculator-container.scientific-mode.show-basic-tab .scientific-keys-panel {
+        display: none;
+        opacity: 0;
+    }
+    .calculator-container.scientific-mode.show-basic-tab .standard-keys-panel {
+        display: grid;
+        opacity: 1;
+    }
 }
 
 .key {
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.03);
-    font-size: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    font-size: 1.2rem;
     font-weight: 500;
-    height: 64px;
+    height: 56px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -294,7 +428,7 @@ body {
 
 .number-key:hover {
     background: var(--key-num-hover);
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.04);
 }
 
 .operator-key {
@@ -304,7 +438,7 @@ body {
 
 .operator-key:hover {
     background: var(--key-op-hover);
-    border-color: rgba(6, 182, 212, 0.2);
+    border-color: rgba(255, 255, 255, 0.04);
 }
 
 .action-key {
@@ -314,20 +448,21 @@ body {
 
 .action-key:hover {
     background: var(--key-action-hover);
-    border-color: rgba(168, 85, 247, 0.2);
+    border-color: rgba(255, 255, 255, 0.04);
 }
 
 .equals-key {
     background: var(--key-equals-bg);
-    color: var(--text-primary);
-    font-size: 1.5rem;
+    color: var(--key-equals-text);
+    font-size: 1.4rem;
     font-weight: 600;
     box-shadow: 0 4px 15px var(--key-equals-shadow);
 }
 
 .equals-key:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5), 0 0 15px rgba(6, 182, 212, 0.3);
+    background: var(--key-equals-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(138, 180, 248, 0.3);
 }
 
 .equals-key:active {
@@ -366,9 +501,7 @@ body {
     right: 0;
     width: 100%;
     height: 100%;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background: var(--card-bg);
     z-index: 100;
     display: flex;
     flex-direction: column;
@@ -434,7 +567,7 @@ body {
 
 .history-item:hover {
     background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(6, 182, 212, 0.15);
+    border-color: var(--accent-cyan);
     transform: translateX(-4px);
 }
 
@@ -505,16 +638,14 @@ body {
     bottom: 24px;
     left: 50%;
     transform: translate(-50%, 100px);
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: #3c4043;
+    border: 1px solid var(--card-border);
     color: var(--text-primary);
     padding: 10px 20px;
-    border-radius: 12px;
+    border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 500;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     pointer-events: none;
     z-index: 1000;
     opacity: 0;
