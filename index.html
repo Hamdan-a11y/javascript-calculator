@@ -23,15 +23,23 @@
         <!-- Calculator Header -->
         <header class="calculator-header">
             <h1 class="logo">Aero<span>Calc</span></h1>
-            <button class="icon-btn" id="history-toggle-btn" aria-label="Toggle calculation history" title="Calculation History">
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
-                    <path d="M480-120q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T120-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q82 0 155.5 35T760-706v-94h60v200H620v-60h106q-44-52-106.5-81T480-780q-125 0-212.5 87.5T180-480q0 125 87.5 212.5T480-180q125 0 212.5-87.5T780-480h60q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm-20-380v-170h40v150l116 116-28 28-128-124Z"/>
-                </svg>
-            </button>
+            <div class="header-actions">
+                <button class="icon-btn mode-btn" id="mode-toggle-btn" aria-label="Toggle Scientific Mode" title="Scientific Mode">
+                    <span class="mode-text">Sci</span>
+                </button>
+                <button class="icon-btn" id="history-toggle-btn" aria-label="Toggle calculation history" title="Calculation History">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                        <path d="M480-120q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T120-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q82 0 155.5 35T760-706v-94h60v200H620v-60h106q-44-52-106.5-81T480-780q-125 0-212.5 87.5T180-480q0 125 87.5 212.5T480-180q125 0 212.5-87.5T780-480h60q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm-20-380v-170h40v150l116 116-28 28-128-124Z"/>
+                    </svg>
+                </button>
+            </div>
         </header>
 
         <!-- Calculator Screen -->
         <section class="calculator-screen" aria-live="polite">
+            <div class="screen-info">
+                <span class="angle-mode-badge" id="angle-mode-badge">DEG</span>
+            </div>
             <div class="screen-wrapper">
                 <div class="expression-display" id="expression-display" aria-label="Current expression"></div>
                 <div class="input-display" id="input-display" aria-label="Current input">0</div>
@@ -39,42 +47,84 @@
             </div>
         </section>
 
-        <!-- Keypad -->
-        <section class="calculator-keypad">
-            <!-- Row 1 -->
-            <button class="key action-key" id="key-clear" data-action="clear">AC</button>
-            <button class="key action-key" id="key-backspace" data-action="backspace" aria-label="Backspace" title="Backspace">
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
-                    <path d="M360-200q-20 0-37.5-9T294-234L120-480l174-246q11-16 28.5-25t37.5-9h400q33 0 56.5 23.5T840-680v400q0 33-23.5 56.5T760-200H360Zm400-80v-400H360L218-480l142 200h400ZM580-480l80-80-56-56-80 80-80-80-56 56 80 80-80 80 56 56 80-80 80 80 56-56-80-80ZM360-480v0 0 0Z"/>
-                </svg>
-            </button>
-            <button class="key action-key" id="key-percent" data-action="percent">%</button>
-            <button class="key operator-key" id="key-divide" data-operator="/" aria-label="Divide">÷</button>
+        <!-- Keypad Tabs (Visible only on mobile in Scientific Mode) -->
+        <div class="keypad-tabs" id="keypad-tabs">
+            <button class="tab-btn active" id="tab-basic" data-tab="basic">Basic</button>
+            <button class="tab-btn" id="tab-scientific" data-tab="scientific">Scientific</button>
+        </div>
 
-            <!-- Row 2 -->
-            <button class="key number-key" id="key-7" data-number="7">7</button>
-            <button class="key number-key" id="key-8" data-number="8">8</button>
-            <button class="key number-key" id="key-9" data-number="9">9</button>
-            <button class="key operator-key" id="key-multiply" data-operator="*" aria-label="Multiply">×</button>
+        <!-- Keypads Wrapper -->
+        <div class="keypads-wrapper">
+            <!-- Scientific Keypad Panel -->
+            <section class="keypad-panel scientific-keys-panel" id="scientific-keys-panel">
+                <!-- Row 1 -->
+                <button class="key action-key sci-key" id="key-angle-toggle" data-action="angle-toggle" title="Toggle Angle Mode (Deg/Rad)">DEG</button>
+                <button class="key action-key sci-key" id="key-parenthesis-open" data-action="parenthesis-open">(</button>
+                <button class="key action-key sci-key" id="key-parenthesis-close" data-action="parenthesis-close">)</button>
+                <button class="key action-key sci-key" id="key-factorial" data-action="factorial">x!</button>
 
-            <!-- Row 3 -->
-            <button class="key number-key" id="key-4" data-number="4">4</button>
-            <button class="key number-key" id="key-5" data-number="5">5</button>
-            <button class="key number-key" id="key-6" data-number="6">6</button>
-            <button class="key operator-key" id="key-subtract" data-operator="-" aria-label="Subtract">−</button>
+                <!-- Row 2 -->
+                <button class="key action-key sci-key" id="key-sin" data-action="sin">sin</button>
+                <button class="key action-key sci-key" id="key-cos" data-action="cos">cos</button>
+                <button class="key action-key sci-key" id="key-tan" data-action="tan">tan</button>
+                <button class="key action-key sci-key" id="key-power" data-operator="^">x<sup>y</sup></button>
 
-            <!-- Row 4 -->
-            <button class="key number-key" id="key-1" data-number="1">1</button>
-            <button class="key number-key" id="key-2" data-number="2">2</button>
-            <button class="key number-key" id="key-3" data-number="3">3</button>
-            <button class="key operator-key" id="key-add" data-operator="+" aria-label="Add">+</button>
+                <!-- Row 3 -->
+                <button class="key action-key sci-key" id="key-asin" data-action="asin">sin⁻¹</button>
+                <button class="key action-key sci-key" id="key-acos" data-action="acos">cos⁻¹</button>
+                <button class="key action-key sci-key" id="key-atan" data-action="atan">tan⁻¹</button>
+                <button class="key action-key sci-key" id="key-square" data-action="square">x²</button>
 
-            <!-- Row 5 -->
-            <button class="key action-key" id="key-toggle-sign" data-action="negate">±</button>
-            <button class="key number-key" id="key-0" data-number="0">0</button>
-            <button class="key number-key" id="key-decimal" data-action="decimal">.</button>
-            <button class="key equals-key" id="key-equals" data-action="calculate" aria-label="Equals">=</button>
-        </section>
+                <!-- Row 4 -->
+                <button class="key action-key sci-key" id="key-ln" data-action="ln">ln</button>
+                <button class="key action-key sci-key" id="key-log" data-action="log">log</button>
+                <button class="key action-key sci-key" id="key-pi" data-action="pi">π</button>
+                <button class="key action-key sci-key" id="key-e" data-action="e">e</button>
+
+                <!-- Row 5 -->
+                <button class="key action-key sci-key" id="key-sqrt" data-action="sqrt">√</button>
+                <button class="key action-key sci-key" id="key-reciprocal" data-action="reciprocal">1/x</button>
+                <button class="key action-key sci-key" id="key-exp" data-action="exp">e<sup>x</sup></button>
+                <button class="key action-key sci-key" id="key-ans" data-action="ans" title="Last Answer">Ans</button>
+            </section>
+
+            <!-- Standard Keypad Panel -->
+            <section class="keypad-panel standard-keys-panel" id="standard-keys-panel">
+                <!-- Row 1 -->
+                <button class="key action-key" id="key-clear" data-action="clear">AC</button>
+                <button class="key action-key" id="key-backspace" data-action="backspace" aria-label="Backspace" title="Backspace">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                        <path d="M360-200q-20 0-37.5-9T294-234L120-480l174-246q11-16 28.5-25t37.5-9h400q33 0 56.5 23.5T840-680v400q0 33-23.5 56.5T760-200H360Zm400-80v-400H360L218-480l142 200h400ZM580-480l80-80-56-56-80 80-80-80-56 56 80 80-80 80 56 56 80-80 80 80 56-56-80-80ZM360-480v0 0 0Z"/>
+                    </svg>
+                </button>
+                <button class="key action-key" id="key-percent" data-action="percent">%</button>
+                <button class="key operator-key" id="key-divide" data-operator="/" aria-label="Divide">÷</button>
+
+                <!-- Row 2 -->
+                <button class="key number-key" id="key-7" data-number="7">7</button>
+                <button class="key number-key" id="key-8" data-number="8">8</button>
+                <button class="key number-key" id="key-9" data-number="9">9</button>
+                <button class="key operator-key" id="key-multiply" data-operator="*" aria-label="Multiply">×</button>
+
+                <!-- Row 3 -->
+                <button class="key number-key" id="key-4" data-number="4">4</button>
+                <button class="key number-key" id="key-5" data-number="5">5</button>
+                <button class="key number-key" id="key-6" data-number="6">6</button>
+                <button class="key operator-key" id="key-subtract" data-operator="-" aria-label="Subtract">−</button>
+
+                <!-- Row 4 -->
+                <button class="key number-key" id="key-1" data-number="1">1</button>
+                <button class="key number-key" id="key-2" data-number="2">2</button>
+                <button class="key number-key" id="key-3" data-number="3">3</button>
+                <button class="key operator-key" id="key-add" data-operator="+" aria-label="Add">+</button>
+
+                <!-- Row 5 -->
+                <button class="key action-key" id="key-toggle-sign" data-action="negate">±</button>
+                <button class="key number-key" id="key-0" data-number="0">0</button>
+                <button class="key number-key" id="key-decimal" data-action="decimal">.</button>
+                <button class="key equals-key" id="key-equals" data-action="calculate" aria-label="Equals">=</button>
+            </section>
+        </div>
 
         <!-- Slide-out History Drawer -->
         <aside class="history-drawer" id="history-drawer" aria-hidden="true">
